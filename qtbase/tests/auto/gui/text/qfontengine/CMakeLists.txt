@@ -1,6 +1,8 @@
 # Copyright (C) 2024 The Qt Company Ltd.
 # SPDX-License-Identifier: BSD-3-Clause
 
+# Hexagon-CHANGE CVE-2026-124650-qtbase-6.12.diff
+
 #####################################################################
 ## tst_qfontengine Test:
 #####################################################################
@@ -27,12 +29,16 @@ set_source_files_properties("../../../shared/resources/testfont_glyphsize.ttf"
 set_source_files_properties("../../../shared/resources/testfont_zerolengthtable.ttf"
     PROPERTIES QT_RESOURCE_ALIAS "testfont_zerolengthtable.ttf"
 )
+set_source_files_properties("../../../shared/resources/testfont_colrv1_deep.ttf"
+    PROPERTIES QT_RESOURCE_ALIAS "testfont_colrv1_deep.ttf"
+)
 set(testfonts_resource_files
     "../../../shared/resources/test.ttf"
     "../../../shared/resources/testfont.ttf"
     "../../../shared/resources/testfont_variable.ttf"
     "../../../shared/resources/testfont_glyphsize.ttf"
     "../../../shared/resources/testfont_zerolengthtable.ttf"
+    "../../../shared/resources/testfont_colrv1_deep.ttf"
 )
 
 qt_internal_add_test(tst_qfontengine

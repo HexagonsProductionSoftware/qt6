@@ -1,6 +1,8 @@
 // Copyright (C) 2021 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
 
+// Hexagon-CHANGE CVE-2026-124650-qtbase-6.12.diff
+
 #ifndef QFONTENGINE_P_H
 #define QFONTENGINE_P_H
 
@@ -43,6 +45,11 @@ typedef void (*qt_destroy_func_t) (void *user_data);
 typedef bool (*qt_get_font_table_func_t) (void *user_data, uint tag, uchar *buffer, uint *length);
 
 Q_DECLARE_LOGGING_CATEGORY(lcColrv1)
+
+// Upper bound on the nesting depth of a COLRv1 paint graph.
+#if !defined(QT_MAX_COLRV1_NESTING_DEPTH)
+#  define QT_MAX_COLRV1_NESTING_DEPTH 100
+#endif
 
 class Q_GUI_EXPORT QFontEngine
 {
@@ -164,6 +171,7 @@ public:
     }
 
     static int maxCachedGlyphSize();
+    static constexpr int maxColrv1NestingDepth() { return QT_MAX_COLRV1_NESTING_DEPTH; }
 
     virtual QFixed emSquareSize() const;
 

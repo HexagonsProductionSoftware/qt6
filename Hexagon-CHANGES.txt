@@ -1,0 +1,14 @@
+
+See README.md for details on Hexagon-related files.
+
+- Applied https://download.qt.io/official_releases/qt/6.12/CVE-2026-124650-qtbase-6.12.diff
+   - qtbase/src/gui/text/freetype/qfontengine_ft.cpp
+   - qtbase/src/gui/text/freetype/qfontengine_ft_p.h
+   - qtbase/src/gui/text/qfontengine_p.h
+   - qtbase/src/gui/text/windows/qwindowsfontenginedirectwrite.cpp
+   - qtbase/src/gui/text/windows/qwindowsfontenginedirectwrite_p.h
+   - qtbase/tests/auto/gui/text/qfontengine/CMakeLists.txt
+   - qtbase/tests/auto/gui/text/qfontengine/tst_qfontengine.cpp
+   - qtbase/tests/auto/shared/resources/testfont_colrv1_deep.ttf
+      - Retrieved from https://github.com/qt/qtbase/blob/dev/tests/auto/shared/resources/testfont_colrv1_deep.ttf
+        from https://github.com/qt/qtbase/commit/0c59c77a24eb9590de806383363e5e836af15bd7

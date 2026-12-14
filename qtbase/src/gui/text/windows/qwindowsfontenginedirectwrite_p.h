@@ -1,6 +1,8 @@
 // Copyright (C) 2016 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
 
+// Hexagon-CHANGE CVE-2026-124650-qtbase-6.12.diff
+
 #ifndef QWINDOWSFONTENGINEDIRECTWRITE_H
 #define QWINDOWSFONTENGINEDIRECTWRITE_H
 
@@ -122,7 +124,8 @@ private:
     bool traverseColr1(IDWritePaintReader *paintReader,
                        IDWriteFontFace7 *face7,
                        const DWRITE_PAINT_ELEMENT *paintElement,
-                       QColrPaintGraphRenderer *graphRenderer) const;
+                       QColrPaintGraphRenderer *graphRenderer,
+                       int depth) const;
     bool renderColr1GlyphRun(QImage *image,
                              const DWRITE_GLYPH_RUN *glyphRun,
                              const DWRITE_MATRIX &transform,

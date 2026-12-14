@@ -1,3 +1,11 @@
+# Hexagon copy of Qt 6.12.1
+
+If applying changes in this source code:
+
+- Clearly mention each of them in a `Hexagon-CHANGES.txt` file sibling to this one.
+- Each modified file must have a comment like `// Hexagon-CHANGE`, potentially followed by some words of explanation.
+- If applying official Qt patches, typically related to CVEs, download and store each of them in a folder name `Hexagon_Applied_Patches`. Each modified file must have a comment like `// Hexagon-CHANGE: <patch reference>`, where `<patch reference>` is the filename of the patch, so it can be easily tracked.
+
 # Qt 6
 
 This repository, `qt5.git`, is the Qt super-repository. It records a git

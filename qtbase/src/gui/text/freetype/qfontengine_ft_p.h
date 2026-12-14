@@ -1,5 +1,8 @@
 // Copyright (C) 2021 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+
+// Hexagon-CHANGE CVE-2026-124650-qtbase-6.12.diff
+
 #ifndef QFONTENGINE_FT_P_H
 #define QFONTENGINE_FT_P_H
 //
@@ -339,7 +342,8 @@ private:
                        QColor foregroundColor,
                        FT_Color *palette,
                        ushort paletteCount,
-                       QColrPaintGraphRenderer *paintGraphRenderer) const;
+                       QColrPaintGraphRenderer *paintGraphRenderer,
+                       int depth = 0) const;
     mutable glyph_t colrv1_bounds_cache_id = 0;
     mutable QRect colrv1_bounds_cache;
 #endif // QFONTENGINE_FT_SUPPORT_COLRV1
